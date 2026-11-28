@@ -16,7 +16,7 @@
 
 ;; Delete the front elememt
 (define (pop-front D)
-  (avl-delete (avl-min D)))
+  (avl-delete (avl-min D) D))
 
 (define (push-back e D)
   (avl-insert (list (add1 (first (avl-max D))) e) D))
@@ -26,3 +26,8 @@
 
 (define (pop-back D)
   (avl-delete (avl-max D) D))
+
+(define (trim k D)
+  (cond
+    [(zero? k) D]
+    [else (trim (sub1 k) (pop-back (pop-front D)))]))
