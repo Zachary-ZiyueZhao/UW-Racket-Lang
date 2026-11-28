@@ -1,0 +1,16 @@
+#lang racket
+(require "generate.rkt" "btree.rkt")
+(provide traverse)
+
+(define (traverse t)
+  (generate (list t empty empty)
+    (lambda (s) (and (bt-empty? (first s)) (empty? (second s))))
+    (lambda (s)
+      (if (bt-empty? (first s))
+          (list (bt-right (first (second s)))
+                (rest (second s))
+                (cons (bt-value (first (second s))) (third s)))
+          (list (bt-left (first s))
+                (cons (first s) (second s))
+                (third s))))
+    (lambda (s) (reverse (third s)))))

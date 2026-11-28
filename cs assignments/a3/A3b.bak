@@ -1,0 +1,57 @@
+;; The first three lines of this file were inserted by DrRacket. They record metadata
+;; about the language level of this file in a form that our tools can easily process.
+#reader(lib "htdp-beginner-reader.ss" "lang")((modname A3b) (read-case-sensitive #t) (teachpacks ()) (htdp-settings #(#t constructor repeating-decimal #f #t none #f () #f)))
+(define-struct node (left right))
+
+(define (xor a b)
+  (or (and a (not b))
+      (and (not a) b)))
+
+(define (tshelper t1 t2 val)
+  (if val
+      (cond
+        [(and (empty? t1) (empty? t2)) true]
+        [(xor (empty? t1) (empty? t2)) false]
+        [else (and (tshelper (node-left t1) (node-left t2) true)
+                   (tshelper (node-right t1) (node-right t2) true))])
+      false))
+
+(define (tree-similar? t1 t2) (tshelper t1 t2 true))
+
+;; test samples
+(check-expect (tree-similar? empty empty) true)
+(check-expect
+ (tree-similar? (make-node empty empty)
+                (make-node empty empty))
+ true)
+(check-expect
+ (tree-similar? empty
+                (make-node empty empty))
+ false)
+(check-expect
+ (tree-similar?
+  (make-node empty empty)
+  (make-node (make-node empty empty) empty))
+ false)
+(check-expect
+ (tree-similar?
+  (make-node
+   (make-node empty (make-node empty empty))
+   empty)
+  (make-node
+   (make-node empty (make-node empty empty))
+   empty))
+ true)
+
+(define (tchelper n m)
+  (cond
+    [(= n m) empty]
+    [else (make-node (tchelper n (add1 m)) empty)]))
+    
+(define (tree-create n) (tchelper n 0))
+
+;; test samples
+(check-expect (tree-create 0) empty)
+(check-expect (tree-create 1) (make-node empty empty))
+(check-expect (tree-create 3) (make-node (make-node (make-node empty empty) empty) empty))
+

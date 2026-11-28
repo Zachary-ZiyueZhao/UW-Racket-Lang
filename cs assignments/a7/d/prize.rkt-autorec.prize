@@ -1,0 +1,17 @@
+#lang racket
+(require "scratchandwin.rkt")
+(provide collect-prize)
+
+(define (collect-prize cardlist)
+  (cond
+    [(and
+      (list? cardlist)
+      (not (empty? cardlist))
+      (andmap (lambda (c) (not (equal? 'fraud (scratch c)))) cardlist)
+      (andmap (lambda (c) (= (length cardlist) (first (rest (scratch c))))) cardlist))
+     (local
+       [(define cards (sort (map first (map scratch cardlist)) <))]
+       (cond
+         [(andmap (lambda (x y) (not (= x y))) (take cards (sub1 (length cards))) (rest cards)) 'prize]
+         [else 'fraud]))]
+    [else 'fraud]))
