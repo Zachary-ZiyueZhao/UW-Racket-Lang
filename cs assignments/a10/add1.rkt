@@ -1,0 +1,2 @@
+#lang lazy
+((lambda (f) ((lambda (self) (f (self self))) (lambda (self) (f (self self))))) (lambda (s) (lambda (x) (((x (lambda (yes) (lambda (no) (lambda (yes) (lambda (no) no))))) (lambda (selector) ((selector (lambda (yes) (lambda (no) yes))) (lambda (x) (lambda (yes) (lambda (no) yes)))))) (((x (lambda (yes) (lambda (no) yes))) (lambda (selector) ((selector (lambda (yes) (lambda (no) no))) (s (x (lambda (yes) (lambda (no) no))))))) (lambda (selector) ((selector (lambda (yes) (lambda (no) yes))) (x (lambda (yes) (lambda (no) no))))))))))
