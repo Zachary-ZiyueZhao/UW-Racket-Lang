@@ -1,5 +1,6 @@
 #lang racket
 
+;; Definition of generate
 (define (generate initial done? step final)
   (local
     [(define (gen initial)
@@ -8,6 +9,7 @@
         [else  (gen (step initial))]))]
   (gen initial)))
 
+;; foldr
 (define (my-foldr f b lst)
   (generate
    (list (reverse lst) b)
@@ -20,6 +22,7 @@
 
 (my-foldr + 1 '(0 1 2 3 4 5))
 
+;; Binary tree by generate
 (define-struct node (left right))
 
 (define (countnode T)
