@@ -14,4 +14,3 @@
       [(or (empty? L) (empty? (rest L))) L]
       [else (merge (merge-sort (take L mid))
                    (merge-sort (drop L mid)))])))
-
