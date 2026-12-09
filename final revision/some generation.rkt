@@ -62,3 +62,18 @@
 
 (height (make-node (make-node (make-node empty (make-node empty empty)) (make-node empty (make-node empty empty))) (make-node empty empty)))
 (height (make-node (make-node (make-node empty empty) empty) (make-node empty empty)))
+
+(define (p? N)
+  (generate
+   (list #t 2)
+   (lambda (s) (> (second s) (sqrt N)))
+   (lambda (s)
+     (cond
+       [(zero? (remainder N (second s)))
+        (list #f N)]
+       [else
+        (list (first s) (add1 (second s)))]))
+   first))
+
+(p? (* 28647341 28647343))
+
