@@ -1,2 +1,0 @@
-#lang lazy
-(require "Lambda.rkt")

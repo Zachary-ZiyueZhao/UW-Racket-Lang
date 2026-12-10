@@ -1,7 +1,0 @@
-#lang racket
-(provide playgame)
-(require "scratchandwin.rkt")
-(require "avl-cs145.rkt")
-
-(define (playgame n)
-  
